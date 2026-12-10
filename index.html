@@ -56,6 +56,7 @@ a{color:inherit}
 .js [data-r].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Micromob","url":"https://www.micromob.com.br/","telephone":"+55-41-99915-7696","address":{"@type":"PostalAddress","addressLocality":"Curitiba","addressRegion":"PR","addressCountry":"BR"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -351,13 +352,24 @@ select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--so
 textarea{min-height:110px;resize:vertical}
 form .row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
 #status{color:var(--soft);font-size:15px}
+.info{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:18px;max-width:520px}
+.info li{display:grid;gap:6px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.info .mono{color:var(--volt)}
+.info b,.info a{font:700 clamp(22px,2vw,28px)/1.2 var(--disp);letter-spacing:-.02em;color:#fff;text-decoration:none}
+.info a:hover{color:var(--volt)}
 @media(max-width:860px){.ct-grid,form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec dark ct" id="contato">
 <header class="sh"><h2 class="giant">Contato</h2><span class="idx" aria-hidden="true">5</span></header>
 <p class="kick mono br">Fale com a Micromob</p>
 <div class="ct-grid">
-<p class="say" data-r>Vamos conversar sobre a sua cidade? <span>Prefeituras e parceiros: conte o que você precisa.</span></p>
+<div data-r>
+<p class="say">Vamos conversar sobre a sua cidade? <span>Prefeituras e parceiros: conte o que você precisa.</span></p>
+<ul class="info">
+<li><span class="mono br">Onde estamos</span><b>Curitiba · Paraná</b></li>
+<li><span class="mono br">Telefone</span><a href="tel:+5541999157696">(41) 99915-7696</a></li>
+</ul>
+</div>
 <form id="f" novalidate data-r style="--d:1">
 <label><span class="mono">Nome</span><input id="nome" name="nome" autocomplete="name"></label>
 <label><span class="mono">E-mail</span><input id="email" name="email" type="email" autocomplete="email"></label>
