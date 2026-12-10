@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micromob · Mobilidade sustentável para todos</title>
+<meta name="description" content="Micromob: tecnologia para cidades organizarem a micromobilidade com segurança, educação e dados.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='18' fill='%2324363F'/%3E%3Cg transform='translate(4 10)' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='5'%3E%3Cpath d='M3 20h13M0 29h15M5 38h10' stroke='%23B4DC74'/%3E%3Ccircle cx='25' cy='45' r='7.5' stroke='%23B4DC74'/%3E%3Ccircle cx='61' cy='45' r='7.5' stroke='%23B4DC74'/%3E%3Cpath d='M25 45h28M61 45 55 7M48 7h13' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter+Tight:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE occasion: prévia institucional com energia: técnica na estrutura, leve e otimista no ritmo
+   IDEA a cidade em movimento: a rolagem anda como uma ciclovia; faixas, rodas e índices numerados
+   PICTURE foto noturna em preto e branco da micromobilidade; ícones de traço branco e limão sobre ardósia
+   COLOUR ardósia e névoa se alternando, branco para respirar, limão como faísca
+   TYPE Outfit 800 nos títulos e na marca, Inter Tight nos textos, DM Mono nos rótulos entre colchetes
+   LAYOUT abertura em tela cheia, faixa corrida, cinco seções numeradas alternando claro e escuro */
+:root{color-scheme:light dark;
+ --paper:light-dark(#FFFFFF,#10181C);--mist:light-dark(#DFE5E8,#1B272D);--fog:light-dark(#F1F3F4,#152026);
+ --ink:light-dark(#24363F,#E4EAEC);--soft:light-dark(#5B6B72,#9DADB3);--fade:light-dark(#C3CACB,#46565D);
+ --line:light-dark(#DCE1E3,#283840);--slate:#24363F;--slate2:#2E434D;--deep:#1A282F;--onb:#E4EAEC;--onb2:#AFC0C7;
+ --volt:#B4DC74;--voltd:light-dark(#7EA544,#B4DC74);
+ --pad:clamp(16px,2.4vw,36px);--sans:"Inter Tight",Inter,Arial,sans-serif;--disp:Outfit,Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+a{color:inherit}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.br::before{content:"[\00a0\00a0"}.br::after{content:"\00a0\00a0]"}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.volt{background:var(--volt);color:var(--slate)}
+.btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.ink{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--voltd);outline-offset:3px}
+.lock{display:inline-flex;align-items:center;gap:.28em;color:var(--f);text-decoration:none;font-size:25px}
+.lock .sym{width:1.62em;height:1.26em;flex:none}
+.wm{display:inline-flex;align-items:baseline;font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:1}
+.wm .o{width:.6em;height:.6em;margin:0 .01em;flex:none}
+/* movimento ao rolar: só com JS e sem pedido de movimento reduzido */
+.js [data-r]{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="scoot" viewBox="0 0 72 56"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><path d="M3 20h13M0 29h15M5 38h10" stroke="var(--sp)"/><circle cx="25" cy="45" r="7.5" stroke="var(--w)"/><circle cx="61" cy="45" r="7.5" stroke="var(--w)"/><path d="M25 45h28M61 45 55 7M48 7h13" stroke="var(--f)"/></g><circle cx="25" cy="45" r="2.2" fill="var(--w)"/><circle cx="61" cy="45" r="2.2" fill="var(--w)"/></symbol>
+<symbol id="wheel" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.3" fill="none" stroke="var(--w)" stroke-width="4"/><circle cx="10" cy="10" r="2.1" fill="var(--w)"/></symbol>
+</svg>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;--f:#FFFFFF;--w:var(--volt);--sp:var(--volt);transition:background .35s,color .35s,box-shadow .35s}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;min-height:68px;padding-inline:var(--pad)}
+.top .l{display:flex;align-items:center;gap:12px}
+.top .sub,.top .c,.top .clock{font-size:14px;opacity:.78}
+.top .sub::before{content:"•";margin-right:12px;opacity:.6}
+.top .r{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.top .clock{font-variant-numeric:tabular-nums;margin-right:6px}
+.top .pill{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font:500 14px var(--sans);text-decoration:none;background:rgba(255,255,255,.14);color:inherit;transition:background .2s}
+.top .pill:hover{background:rgba(255,255,255,.24)}
+.top .pill.cta{background:var(--volt);color:var(--slate)}
+.top.over{background:rgba(18,28,33,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top.solid{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);--f:var(--ink);--w:var(--voltd);--sp:var(--voltd);box-shadow:0 1px 0 var(--line)}
+.top.solid .pill{background:var(--fog)}
+.top.solid .pill:hover{background:var(--mist)}
+.top.solid .pill.cta{background:var(--volt);color:var(--slate)}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--volt);transform-origin:left;transform:scaleX(var(--p,0))}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr) auto}.top .c,.top .sub,.top .clock{display:none}}
+@media(max-width:520px){.top .pill.cta{display:none}}
+</style>
+<header class="top" id="top">
+<div class="in">
+<div class="l"><a class="lock" href="#inicio" aria-label="Micromob, início"><svg class="sym" aria-hidden="true"><use href="#scoot"/></svg><span class="wm">micr<svg class="o" aria-hidden="true"><use href="#wheel"/></svg>m<svg class="o" aria-hidden="true"><use href="#wheel"/></svg>b</span></a><span class="sub">Prévia reservada</span></div>
+<span class="c">Tecnologia para a micromobilidade urbana</span>
+<div class="r"><span class="clock" id="clock" aria-hidden="true">Brasília --:--</span><a class="pill cta" href="#contato">Fale conosco</a><button class="pill" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">menu</button></div>
+</div>
+<span class="pbar" id="pbar" aria-hidden="true"></span>
+</header>
+
+<style>
+#menu{position:fixed;inset:0;z-index:30;background:var(--slate);color:#fff;display:grid;grid-template-rows:68px 1fr auto;padding-inline:var(--pad);animation:menuIn .4s cubic-bezier(.2,.7,.2,1)}
+#menu[hidden]{display:none}
+#menu .bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14)}
+#menu .bar .pill{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:500 14px var(--sans);cursor:pointer}
+#menu ol{list-style:none;margin:0;padding:clamp(12px,3vh,40px) 0;display:grid;align-content:center}
+#menu li{border-bottom:1px solid rgba(255,255,255,.12)}
+#menu li a{display:flex;align-items:baseline;justify-content:space-between;gap:24px;text-decoration:none;padding:clamp(4px,1.2vh,12px) 0;font:800 clamp(34px,min(7vw,10vh),100px)/1.02 var(--disp);letter-spacing:-.04em;color:#5E7682;transition:color .2s,padding .3s}
+#menu li a:hover,#menu li a:focus-visible{color:#fff;padding-left:14px}
+#menu li a .mono{color:var(--volt)}
+#menu .mfoot{display:flex;justify-content:space-between;gap:16px;padding:18px 0;color:var(--onb2)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+</style>
+<nav id="menu" aria-label="Menu" hidden>
+<div class="bar"><span class="mono br">Navegação</span><button class="pill" id="menuClose" type="button">fechar</button></div>
+<ol>
+<li><a href="#contexto">Contexto<span class="mono">01</span></a></li>
+<li><a href="#entregas">Entregas<span class="mono">02</span></a></li>
+<li><a href="#publico">Público<span class="mono">03</span></a></li>
+<li><a href="#metodo">Método<span class="mono">04</span></a></li>
+<li><a href="#contato">Contato<span class="mono">05</span></a></li>
+</ol>
+<div class="mfoot mono"><span>Micromob</span><span>Prévia reservada</span></div>
+</nav>
+
+<main>
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;background:#0E1418;overflow:hidden;padding:110px var(--pad) clamp(56px,8vw,110px)}
+.hero .ph{position:absolute;inset:-8% 0 0 0;will-change:transform}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,28,33,.94) 0%,rgba(18,28,33,.78) 40%,rgba(18,28,33,.12) 76%,rgba(18,28,33,.3) 100%),linear-gradient(0deg,rgba(18,28,33,.7),rgba(18,28,33,0) 45%)}
+.hud{position:absolute;z-index:2;opacity:.72}
+.hud.tr{top:92px;right:var(--pad)}
+.hero .txt{position:relative;z-index:2;max-width:760px;display:grid;gap:22px}
+.hero h1{font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--volt)}
+.hero .lead{font:300 clamp(19px,1.6vw,23px)/1.45 var(--sans);color:var(--onb);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.hero .note{color:var(--onb2)}
+.cue{position:absolute;z-index:2;right:var(--pad);bottom:clamp(56px,8vw,110px);display:flex;align-items:center;gap:10px;color:var(--onb);text-decoration:none}
+.cue i{width:30px;height:46px;border:1.5px solid rgba(255,255,255,.5);border-radius:16px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--volt);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:760px){.cue{display:none}.hero .ph img{object-position:84% 40%}}
+</style>
+<section class="hero" id="inicio">
+<div class="ph" id="ph"><img src="hero.jpg" alt="Pessoa em silhueta conduzindo um patinete elétrico à noite diante de uma vitrine iluminada" fetchpriority="high"></div>
+<span class="hud tr mono br">Prévia · M:01</span>
+<div class="txt">
+<span class="mono br" style="color:var(--volt)">Educação · Regularização · Gestão</span>
+<h1>Mobilidade sustentável para <em>todos.</em></h1>
+<p class="lead">Tecnologia para as cidades organizarem a micromobilidade: patinetes, bicicletas elétricas e ciclomotores circulando com regras claras, educação e segurança.</p>
+<div class="cta"><a class="btn volt" href="#contato">Quero conhecer</a><a class="btn ghost" href="#entregas">O que fazemos</a></div>
+<p class="note mono">Textos provisórios</p>
+</div>
+<a class="cue mono" href="#contexto"><i aria-hidden="true"></i>Role</a>
+</section>
+
+<style>
+.mq{background:var(--slate);color:var(--onb);overflow:hidden;border-top:3px solid var(--volt)}
+.mq .row{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:26px;padding:18px 13px;font:700 clamp(20px,2.2vw,30px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.mq svg{width:22px;height:22px;--w:var(--volt)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div class="row">
+<span>Educação para o trânsito<svg><use href="#wheel"/></svg></span><span>Regularização simples<svg><use href="#wheel"/></svg></span><span>Gestão com dados<svg><use href="#wheel"/></svg></span><span>Cidades mais seguras<svg><use href="#wheel"/></svg></span><span>Mobilidade para todos<svg><use href="#wheel"/></svg></span>
+<span>Educação para o trânsito<svg><use href="#wheel"/></svg></span><span>Regularização simples<svg><use href="#wheel"/></svg></span><span>Gestão com dados<svg><use href="#wheel"/></svg></span><span>Cidades mais seguras<svg><use href="#wheel"/></svg></span><span>Mobilidade para todos<svg><use href="#wheel"/></svg></span>
+</div></div>
+
+<style>
+.sec{padding:clamp(72px,9vw,140px) var(--pad);--g1:var(--ink);--g2:var(--fade)}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;overflow:hidden}
+.giant{font:800 clamp(58px,11.5vw,176px)/.9 var(--disp);letter-spacing:-.05em;padding-bottom:.06em;background:linear-gradient(90deg,var(--g1) 0%,var(--g1) 22%,var(--g2) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.idx{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 14px var(--mono);background:var(--volt);color:var(--slate)}
+.kick{color:var(--soft);margin-top:clamp(12px,1.6vw,20px)}
+.dark{background:var(--slate);color:#fff;--g1:#FFFFFF;--g2:#5E7682}
+.dark .kick{color:var(--onb2)}
+</style>
+
+<style>
+.ctx{background:var(--mist);--g2:#93A3AA}
+.ctx-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(32px,4.5vw,64px)}
+.reveal{font:500 clamp(30px,3.5vw,54px)/1.1 var(--sans);letter-spacing:-.035em}
+.js .reveal span{color:#A4B2B8;transition:color .35s}
+.js .reveal span.on{color:var(--ink)}
+.ctx-grid .note{display:grid;gap:14px;color:var(--soft);max-width:42ch;padding-bottom:6px}
+.race{display:grid;gap:30px;margin-top:clamp(40px,5vw,72px)}
+.lr{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 32px;align-items:center}
+.lr h3{font-size:24px;font-weight:700}
+.lr h3 .mono{display:block;font-weight:400;color:var(--soft);margin-top:6px}
+.track{position:relative;height:20px;border-radius:20px;background:var(--paper)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:20px}
+.fill.fast{width:86%;background:linear-gradient(90deg,#9FB0B8,var(--slate))}
+.fill.slow{width:34%;background:linear-gradient(90deg,#D3DADD,#93A3AA)}
+.tok{position:absolute;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 6px var(--mist)}
+.tok.fast{left:86%;background:var(--slate);--f:#fff;--w:var(--volt);--sp:var(--volt)}
+.tok.slow{left:34%;background:var(--paper)}
+.tok svg{width:38px;height:30px}
+.js .race .fill{width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.js .race .tok{left:0;transition:left 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.js .race.in .fill.fast{width:86%}.js .race.in .tok.fast{left:86%}
+.js .race.in .fill.slow{width:34%}.js .race.in .tok.slow{left:34%}
+.chips{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink)}
+.gap{grid-column:2;position:relative;height:62px}
+.gap i{position:absolute;left:34%;right:14%;top:6px;height:18px;border:2px dashed var(--slate);border-top:0;border-radius:0 0 12px 12px}
+.gap span{position:absolute;left:34%;right:14%;top:36px;text-align:center;color:var(--ink)}
+.js .race .gap{opacity:0;transition:opacity .6s 1.6s}.js .race.in .gap{opacity:1}
+@media(max-width:860px){.ctx-grid{grid-template-columns:minmax(0,1fr)}.lr{grid-template-columns:minmax(0,1fr)}.chips,.gap{grid-column:1}.gap span{left:0;right:0}}
+</style>
+<section class="sec ctx" id="contexto">
+<header class="sh"><h2 class="giant">Contexto</h2><span class="idx" aria-hidden="true">1</span></header>
+<p class="kick mono br">A micromobilidade acelerou. A gestão ficou para trás.</p>
+<div class="ctx-grid">
+<p class="reveal" id="reveal"><span>Patinetes</span> <span>e</span> <span>bicicletas</span> <span>elétricas</span> <span>já</span> <span>fazem</span> <span>parte</span> <span>da</span> <span>rotina</span> <span>das</span> <span>cidades.</span> <span>As</span> <span>regras</span> <span>chegaram</span> <span>depois,</span> <span>e</span> <span>a</span> <span>gestão</span> <span>ainda</span> <span>corre</span> <span>atrás</span> <span>de</span> <span>ferramentas</span> <span>para</span> <span>aplicá‑las.</span></p>
+<div class="note" data-r><span class="mono br">Leitura</span><p>A Micromob nasce para encurtar essa distância: organizar quem circula sobre duas rodas e dar ao poder público meios de educar, regularizar e acompanhar.</p></div>
+</div>
+<div class="race" data-r role="img" aria-label="Infográfico: a micromobilidade aparece bem à frente numa pista e a gestão pública bem atrás em outra; a distância entre as duas é o espaço que a Micromob encurta">
+<div class="lr">
+<h3>Micromobilidade<span class="mono br">Na frente</span></h3>
+<div class="track"><div class="fill fast"></div><span class="tok fast"><svg viewBox="0 0 72 56" aria-hidden="true"><use href="#scoot"/></svg></span></div>
+<ul class="chips"><li>Mais veículos nas ruas</li><li>Uso diário para trabalho e estudo</li><li>Modelos mais rápidos e variados</li></ul>
+</div>
+<div class="lr">
+<h3>Gestão pública<span class="mono br">Ficando para trás</span></h3>
+<div class="track"><div class="fill slow"></div><span class="tok slow"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M6 27h26" stroke="var(--soft)" stroke-width="3.4" stroke-linecap="round"/><path d="M13 25 17.5 5h3L25 25Z" fill="var(--soft)"/><path d="M14.6 18h8.8M16.2 11h5.6" stroke="var(--paper)" stroke-width="2.6"/></svg></span></div>
+<ul class="chips"><li>Regras recentes, ainda em adaptação</li><li>Fiscalização sem ferramentas próprias</li><li>Pouca informação para decidir</li></ul>
+</div>
+<div class="lr"><span></span><div class="gap"><i></i><span class="mono br">A distância que a Micromob encurta</span></div></div>
+</div>
+</section>
+
+<style>
+.sw{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.15fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(32px,4.5vw,64px)}
+.sw [role=tablist]{display:grid}
+.sw [role=tab]{all:unset;cursor:pointer;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font:700 clamp(24px,2.5vw,36px)/1.1 var(--disp);letter-spacing:-.03em;color:var(--fade);transition:color .25s}
+.sw [role=tab] .mono{color:var(--soft)}
+.sw [role=tab][aria-selected=true]{color:var(--ink)}
+.sw [role=tab]:hover{color:var(--ink)}
+.sw [role=tab]:focus-visible{outline:2px solid var(--voltd);outline-offset:4px}
+.sw .bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--voltd)}
+.sw [aria-selected=true] .bar{width:100%}
+.js .sw:not(.manual) [aria-selected=true] .bar{width:0;animation:fillbar 6s linear forwards;animation-play-state:paused}
+.js .sw.run:not(.manual) [aria-selected=true] .bar{animation-play-state:running}
+@keyframes fillbar{to{width:100%}}
+.sp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;animation:spIn .55s cubic-bezier(.2,.7,.2,1)}
+.sp[hidden]{display:none}
+@keyframes spIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.vis{aspect-ratio:4/3.1;border-radius:28px;background-color:var(--slate);background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.6px);background-size:16px 16px;display:grid;place-items:center;position:relative;overflow:hidden}
+.vis svg{width:min(58%,320px);height:auto}
+.vis .mono{position:absolute;color:var(--onb2)}
+.vis .a{left:20px;bottom:16px}.vis .b{right:20px;bottom:16px}
+.sp .big{font:800 clamp(44px,5vw,78px)/1 var(--disp);letter-spacing:-.045em}
+.sp .txt{display:grid;gap:16px}
+.sp .txt p{color:var(--soft);font-size:18px;max-width:34ch}
+@media(max-width:960px){.sw{grid-template-columns:minmax(0,1fr)}.sp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="entregas">
+<header class="sh"><h2 class="giant">Entregas</h2><span class="idx" aria-hidden="true">2</span></header>
+<p class="kick mono br">O que a Micromob entrega às cidades</p>
+<div class="sw" id="sw" data-r>
+<div role="tablist" aria-label="Frentes da Micromob" aria-orientation="vertical">
+<button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="true"><span class="mono">01</span>Educação<i class="bar"></i></button>
+<button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="false" tabindex="-1"><span class="mono">02</span>Regularização<i class="bar"></i></button>
+<button role="tab" id="t-ges" aria-controls="p-ges" aria-selected="false" tabindex="-1"><span class="mono">03</span>Gestão<i class="bar"></i></button>
+</div>
+<div>
+<div class="sp" role="tabpanel" id="p-edu" aria-labelledby="t-edu">
+<div class="vis"><svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 46 80 20l60 26-60 26Z" fill="#B4DC74" stroke="#B4DC74" stroke-width="3"/><path d="M44 58v26c20 16 52 16 72 0V58" stroke="#fff" stroke-width="5"/><path d="M140 46v30" stroke="#fff" stroke-width="5"/><circle cx="140" cy="82" r="5" fill="#fff"/></svg><span class="mono a br">Frente 01</span><span class="mono b br">Formação</span></div>
+<div class="txt"><span class="big">Formar</span><p>Educação para o trânsito para quem conduz, de todas as idades, com atenção especial aos jovens.</p><span class="mono br">Conteúdo atualizado · Certificação</span></div>
+</div>
+<div class="sp" role="tabpanel" id="p-reg" aria-labelledby="t-reg" hidden>
+<div class="vis"><svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="20" width="116" height="80" rx="14" stroke="#fff" stroke-width="5"/><circle cx="56" cy="52" r="11" fill="#B4DC74"/><path d="M38 84c4-11 32-11 36 0M86 46h34M86 62h24" stroke="#fff" stroke-width="5"/><path d="M96 82l8 7 18-17" stroke="#B4DC74" stroke-width="5"/></svg><span class="mono a br">Frente 02</span><span class="mono b br">Cadastro</span></div>
+<div class="txt"><span class="big">Regularizar</span><p>Condutores e veículos em dia com as regras da cidade, por um caminho digital, simples e rápido.</p><span class="mono br">Condutores · Veículos</span></div>
+</div>
+<div class="sp" role="tabpanel" id="p-ges" aria-labelledby="t-ges" hidden>
+<div class="vis"><svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 102h116" stroke="#fff" stroke-width="5"/><path d="M40 92V72M64 92V58M88 92V66" stroke="#fff" stroke-width="7"/><path d="M114 92V34" stroke="#B4DC74" stroke-width="7"/><path d="M30 60l24-16 24 8 26-22" stroke="#B4DC74" stroke-width="4"/></svg><span class="mono a br">Frente 03</span><span class="mono b br">Dados</span></div>
+<div class="txt"><span class="big">Decidir</span><p>Informação clara para o poder público agir onde está o risco e acompanhar os resultados.</p><span class="mono br">Indicadores · Acompanhamento</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4.5vw,64px)}
+.who article{background:var(--slate2);border-radius:26px;overflow:hidden;transition:transform .3s,background .3s}
+.who article:hover{transform:translateY(-6px);background:#33505C}
+.who .wt{padding:26px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 16px;align-content:start}
+.who .wt>svg{width:44px;height:44px;grid-row:span 3}
+.who h3{font-size:22px;font-weight:700;color:#fff}
+.who p{color:var(--onb);opacity:.92}
+.who .num{color:var(--volt)}
+.who .feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.feat .ph2{position:relative;overflow:hidden;min-height:320px}
+.feat .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.6) contrast(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .ph2 img{transform:scale(1.04)}
+.feat .ph2 .mono{position:absolute;left:18px;bottom:16px;color:#fff}
+.feat .wt{padding:clamp(28px,4vw,56px);align-content:center;grid-template-columns:52px minmax(0,1fr)}
+.feat .wt>svg{width:52px;height:52px}
+.feat h3{font-size:clamp(28px,3vw,40px)}
+.feat p{font-size:18px;max-width:38ch}
+.tags{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.tags li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:14px}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}.who .feat{grid-template-columns:minmax(0,1fr)}.feat .ph2{min-height:0;aspect-ratio:16/10}}
+</style>
+<section class="sec dark" id="publico">
+<header class="sh"><h2 class="giant">Público</h2><span class="idx" aria-hidden="true">3</span></header>
+<p class="kick mono br">Feita para quem faz a cidade andar</p>
+<div class="who">
+<article class="feat" data-r>
+<div class="ph2"><img src="prefeituras.jpg" alt="Quina de um prédio público de concreto vista de baixo" loading="lazy"><span class="mono br">Poder público</span></div>
+<div class="wt"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M11 19 24 10l13 9Z" fill="none" stroke="#B4DC74" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 36V23M21 36V23M27 36V23M34 36V23" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span class="mono num">01</span><h3>Prefeituras</h3><p>Ferramentas para regulamentar, educar e fiscalizar com segurança jurídica.</p><ul class="tags mono"><li>Regulamentação</li><li>Educação</li><li>Fiscalização</li></ul></div>
+</article>
+<article data-r style="--d:1"><div class="wt"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M7 38c1-8 21-8 22 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="20" r="4.5" fill="none" stroke="#B4DC74" stroke-width="3.4"/><path d="M29 31c5-2 12 0 13 7" fill="none" stroke="#B4DC74" stroke-width="3.4" stroke-linecap="round"/></svg><span class="mono num">02</span><h3>Condutores e famílias</h3><p>Regularização descomplicada e mais tranquilidade no dia a dia.</p></div></article>
+<article data-r style="--d:2"><div class="wt"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="10" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="30" cy="24" r="10" fill="none" stroke="#B4DC74" stroke-width="3.4"/></svg><span class="mono num">03</span><h3>Parceiros</h3><p>Empresas e instituições que querem construir conosco cidades mais seguras.</p></div></article>
+</div>
+</section>
+
+<style>
+.route{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.road{position:absolute;left:16.6%;right:16.6%;top:34px;height:18px;border-radius:18px;background:var(--line)}
+.road b{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;width:calc(var(--rp,1) * 100%);background:repeating-linear-gradient(90deg,var(--ink) 0 22px,transparent 22px 38px)}
+.route li{position:relative;text-align:center;padding:0 16px;display:grid;justify-items:center;gap:8px;align-content:start}
+.stn{position:relative;width:86px;height:86px;margin-bottom:14px;border-radius:50%;background:var(--slate);display:grid;place-items:center;box-shadow:0 0 0 8px var(--paper);transition:background .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.stn svg{width:42px;height:42px}
+.stn b{position:absolute;top:-6px;right:-6px;width:32px;height:32px;border-radius:50%;background:var(--volt);color:var(--slate);display:grid;place-items:center;font:800 16px var(--disp);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .route li:not(.on) .stn{background:#AEBBC1;transform:scale(.88)}
+.js .route li:not(.on) .stn b{transform:scale(0)}
+.route h3{font-size:clamp(24px,2.4vw,32px);font-weight:700}
+.route p{color:var(--soft);max-width:30ch}
+.route .meta{color:var(--soft);margin-top:4px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:34px}.road{left:34px;right:auto;top:10px;bottom:10px;width:18px;height:auto}.road b{left:50%;top:0;width:4px;margin:0 0 0 -2px;height:calc(var(--rp,1) * 100%);background:repeating-linear-gradient(180deg,var(--ink) 0 22px,transparent 22px 38px)}.route li{grid-template-columns:86px minmax(0,1fr);justify-items:start;text-align:left;gap:4px 20px;padding:0}.stn{grid-row:span 3;margin:0}}
+</style>
+<section class="sec" id="metodo">
+<header class="sh"><h2 class="giant">Método</h2><span class="idx" aria-hidden="true">4</span></header>
+<p class="kick mono br">Como trabalhamos com cada cidade</p>
+<ol class="route" id="route">
+<li aria-hidden="true" style="display:contents"><div class="road"><b></b></div></li>
+<li class="on"><div class="stn"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="18" cy="18" r="10" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M26 26l9 9" stroke="#B4DC74" stroke-width="4.2" stroke-linecap="round"/></svg><b>1</b></div><h3>Diagnóstico</h3><p>Entendemos a realidade local, as regras em vigor e as prioridades da gestão.</p><span class="mono meta br">Etapa: início</span></li>
+<li class="on"><div class="stn"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="6" y="8" width="30" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M15 36h12M21 30v6" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M13 20l5 4 10-9" fill="none" stroke="#B4DC74" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>2</b></div><h3>Implantação</h3><p>Configuramos a plataforma junto com a equipe da cidade e os parceiros locais.</p><span class="mono meta br">Etapa: configuração</span></li>
+<li class="on"><div class="stn"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M6 34h30" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M8 28l8-8 6 5 12-13" fill="none" stroke="#B4DC74" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 12h6v6" fill="none" stroke="#B4DC74" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>3</b></div><h3>Acompanhamento</h3><p>Medimos resultados e evoluímos a solução com quem está na rua.</p><span class="mono meta br">Etapa: contínua</span></li>
+</ol>
+</section>
+
+<style>
+.ct{background:var(--deep)}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(32px,4.5vw,64px)}
+.ct .say{font:700 clamp(32px,3.8vw,56px)/1.06 var(--disp);letter-spacing:-.035em}
+.ct .say span{color:#6F8792}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,40px)}
+label{display:grid;gap:6px}
+label .mono{color:var(--soft)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:400 17px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:10px 0;min-height:44px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--voltd)}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 0 center/6px 6px no-repeat;padding-right:24px}
+textarea{min-height:110px;resize:vertical}
+form .row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
+#status{color:var(--soft);font-size:15px}
+@media(max-width:860px){.ct-grid,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark ct" id="contato">
+<header class="sh"><h2 class="giant">Contato</h2><span class="idx" aria-hidden="true">5</span></header>
+<p class="kick mono br">Fale com a Micromob</p>
+<div class="ct-grid">
+<p class="say" data-r>Vamos conversar sobre a sua cidade? <span>Prefeituras e parceiros: conte o que você precisa.</span></p>
+<form id="f" novalidate data-r style="--d:1">
+<label><span class="mono">Nome</span><input id="nome" name="nome" autocomplete="name"></label>
+<label><span class="mono">E-mail</span><input id="email" name="email" type="email" autocomplete="email"></label>
+<label class="full"><span class="mono">Você representa</span><select id="perfil" name="perfil"><option>Prefeitura ou órgão de trânsito</option><option>Empresa ou parceiro</option><option>Condutor</option><option>Outro</option></select></label>
+<label class="full"><span class="mono">Mensagem</span><textarea id="msg" name="msg"></textarea></label>
+<div class="row"><button class="btn volt" type="submit">Enviar mensagem</button><p id="status" role="status"></p></div>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+.foot{background:#142026;color:var(--onb2);padding:48px var(--pad) 28px;--f:#FFFFFF;--w:var(--volt);--sp:var(--volt)}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot h4{margin:0 0 12px;font-weight:400;color:var(--volt)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--onb)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--volt)}
+.foot .brand{display:grid;gap:14px;align-content:start}
+.foot .brand p{max-width:32ch}
+.foot .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:860px){.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .brand{grid-column:1/-1}}
+</style>
+<footer class="foot">
+<div class="cols">
+<div class="brand"><a class="lock" href="#inicio" aria-label="Micromob, início"><svg class="sym" aria-hidden="true"><use href="#scoot"/></svg><span class="wm">micr<svg class="o" aria-hidden="true"><use href="#wheel"/></svg>m<svg class="o" aria-hidden="true"><use href="#wheel"/></svg>b</span></a><p>Tecnologia para a micromobilidade urbana.</p></div>
+<div><h4 class="mono br">Frentes</h4><ul><li>Educação</li><li>Regularização</li><li>Gestão</li></ul></div>
+<div><h4 class="mono br">Públicos</h4><ul><li>Prefeituras</li><li>Condutores</li><li>Parceiros</li></ul></div>
+<div><h4 class="mono br">Navegação</h4><ul><li><a href="#contexto">Contexto</a></li><li><a href="#entregas">Entregas</a></li><li><a href="#publico">Público</a></li><li><a href="#metodo">Método</a></li><li><a href="#contato">Contato</a></li></ul></div>
+</div>
+<div class="base mono"><span>© 2026 Micromob</span><span class="br">Prévia reservada · Textos provisórios</span></div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still) root.classList.add('js');
+
+// relógio de Brasília
+const clock=document.getElementById('clock');
+const fmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'});
+const tick=()=>{clock.textContent='Brasília '+fmt.format(new Date());};
+tick();setInterval(tick,20000);
+
+// menu em tela cheia
+const menu=document.getElementById('menu'),btn=document.getElementById('menuBtn'),closeBtn=document.getElementById('menuClose');
+const shut=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');document.body.style.overflow='';};
+btn.addEventListener('click',()=>{menu.hidden=false;btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';closeBtn.focus();});
+closeBtn.addEventListener('click',()=>{shut();btn.focus();});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',shut));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){shut();btn.focus();}});
+
+// abas
+const selects=new Map();
+document.querySelectorAll('[role=tablist]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role=tab]')];
+  const select=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});
+  selects.set(list,{tabs,select});
+  const manual=()=>{const sw=list.closest('.sw');if(sw)sw.classList.add('manual');};
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{manual();select(t);});
+    t.addEventListener('keydown',e=>{
+      let n=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();manual();n.focus();select(n);}
+    });
+  });
+});
+
+// entregas em rotação automática enquanto estão na tela
+const sw=document.getElementById('sw');
+if(sw&&!still){
+  const {tabs,select}=selects.get(sw.querySelector('[role=tablist]'));
+  new IntersectionObserver(es=>es.forEach(e=>sw.classList.toggle('run',e.isIntersecting)),{threshold:.4}).observe(sw);
+  sw.addEventListener('animationend',e=>{
+    if(e.animationName!=='fillbar'||sw.classList.contains('manual'))return;
+    const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+    select(tabs[(i+1)%tabs.length]);
+  });
+}
+
+// elementos que entram ao rolar
+if(!still){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
+  document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+}
+
+// efeitos ligados à rolagem
+const top=document.getElementById('top'),pbar=document.getElementById('pbar'),hero=document.getElementById('inicio'),ph=document.getElementById('ph');
+const giants=[...document.querySelectorAll('.giant')];
+const rv=document.getElementById('reveal'),words=rv?[...rv.querySelectorAll('span')]:[];
+const route=document.getElementById('route'),stops=route?[...route.querySelectorAll('li.on')]:[];
+const clamp=v=>Math.min(1,Math.max(0,v));
+let ticking=false;
+const frame=()=>{
+  ticking=false;
+  const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  const solid=y>hero.offsetHeight-90;top.classList.toggle('solid',solid);top.classList.toggle('over',!solid&&y>24);
+  pbar.style.setProperty('--p',max>0?(y/max).toFixed(4):0);
+  if(still)return;
+  if(y<hero.offsetHeight)ph.style.transform=`translateY(${(y*0.28).toFixed(1)}px) scale(1.05)`;
+  giants.forEach(g=>{const r=g.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=clamp((vh-r.top)/(vh*0.75));g.style.transform=`translateX(${((1-p)*9).toFixed(2)}vw)`;});
+  if(words.length){const r=rv.getBoundingClientRect();const p=clamp((vh*0.85-r.top)/(r.height+vh*0.3));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+  if(route){const r=route.getBoundingClientRect();const p=clamp((vh*0.78-r.top)/(r.height*0.9));route.style.setProperty('--rp',p.toFixed(3));stops.forEach((s,i)=>s.classList.toggle('on',p>=i/2-0.02));}
+};
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+
+// formulário ainda inativo
+const f=document.getElementById('f'),st=document.getElementById('status');
+f.addEventListener('submit',e=>{e.preventDefault();st.textContent='Este canal ainda não está ativo. Em breve você poderá falar com a Micromob por aqui.';});
+}
+</script>
+</body>
+</html>
